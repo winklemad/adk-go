@@ -117,7 +117,8 @@ func (t *mcpTool) Run(ctx agent.Context, args any) (map[string]any, error) {
 		}
 	}
 
-	// TODO: add auth
+	// Auth (when Config.Auth is set) is applied per request by the transport's
+	// RoundTripper; the invocation ctx flows through CallTool to that request.
 	res, err := t.mcpClient.CallTool(ctx, &mcp.CallToolParams{
 		Name:      t.name,
 		Arguments: args,
